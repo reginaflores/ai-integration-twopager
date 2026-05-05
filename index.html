@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Working Session · Prep Sheet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1814;
+    --ink-soft: #3d3a35;
+    --ink-faded: #6b665e;
+    --paper: #f5f1e8;
+    --paper-warm: #ede6d3;
+    --accent: #8b2818;
+    --highlight: #e8dcc0;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    background: #d4cbb5;
+    color: var(--ink);
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 400;
+    line-height: 1.4;
+    font-size: 10pt;
+    min-height: 100vh;
+  }
+
+  .page {
+    width: 8.5in;
+    height: 11in;
+    margin: 24px auto;
+    background: var(--paper);
+    padding: 0.55in 0.55in 0.45in;
+    position: relative;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.15);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* MASTHEAD */
+  .masthead {
+    border-bottom: 1.5px solid var(--ink);
+    padding-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 7.5pt;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--ink-faded);
+    flex-shrink: 0;
+  }
+
+  .masthead-left { font-weight: 600; color: var(--ink); }
+
+  .page-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 7.5pt;
+    letter-spacing: 0.2em;
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  /* HEADLINE */
+  .headline {
+    padding: 18px 0 18px;
+    border-bottom: 1px solid var(--ink-faded);
+    margin-bottom: 24px;
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 32px;
+    align-items: end;
+    flex-shrink: 0;
+  }
+
+  .headline-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 7pt;
+    text-transform: uppercase;
+    letter-spacing: 0.25em;
+    color: var(--accent);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .headline-eyebrow::before {
+    content: '';
+    width: 22px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  .headline h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-size: 38pt;
+    line-height: 0.96;
+    letter-spacing: -0.025em;
+    font-variation-settings: 'opsz' 144;
+  }
+
+  .headline h1 em {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--accent);
+  }
+
+  .headline-deck {
+    font-family: 'Fraunces', serif;
+    font-size: 10pt;
+    line-height: 1.5;
+    color: var(--ink-soft);
+    font-weight: 300;
+    padding-bottom: 6px;
+  }
+
+  .headline-deck strong {
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  .headline-deck em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  /* CASE STUDIES */
+  .cases-section {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .cases-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    flex: 1;
+  }
+
+  .case {
+    background: var(--paper);
+    border: 1px solid var(--ink);
+    padding: 26px 18px 20px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+
+  .case-tag {
+    position: absolute;
+    top: -1px;
+    left: 18px;
+    background: var(--accent);
+    color: var(--paper);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 7pt;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    padding: 4px 8px;
+    text-transform: uppercase;
+  }
+
+  .case-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 6.5pt;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--ink-faded);
+    margin-top: 8px;
+    margin-bottom: 12px;
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .case-meta span {
+    padding: 3px 7px;
+    border: 1px solid var(--ink-faded);
+    border-radius: 100px;
+  }
+
+  .case-title {
+    font-family: 'Fraunces', serif;
+    font-size: 14pt;
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    margin-bottom: 8px;
+    color: var(--ink);
+  }
+
+  .case-subtitle {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 9pt;
+    color: var(--ink-faded);
+    line-height: 1.4;
+    margin-bottom: 14px;
+    padding-bottom: 14px;
+    border-bottom: 1px dotted var(--ink-faded);
+  }
+
+  .case-section {
+    margin-bottom: 12px;
+  }
+
+  .case-section:last-child {
+    margin-bottom: 0;
+  }
+
+  .case-section-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 6.5pt;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--accent);
+    margin-bottom: 5px;
+    font-weight: 500;
+  }
+
+  .case-section-body {
+    font-size: 8.25pt;
+    line-height: 1.45;
+    color: var(--ink-soft);
+  }
+
+  .case-section-body strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .case-section-body em {
+    font-style: italic;
+  }
+
+  /* FOOTER NOTE */
+  .footer-note {
+    flex-shrink: 0;
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1.5px solid var(--ink);
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 24px;
+  }
+
+  .footer-note-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 7pt;
+    text-transform: uppercase;
+    letter-spacing: 0.22em;
+    color: var(--ink-faded);
+    font-weight: 500;
+    flex-shrink: 0;
+  }
+
+  .footer-note-body {
+    font-family: 'Fraunces', serif;
+    font-size: 9pt;
+    line-height: 1.45;
+    color: var(--ink);
+    font-style: italic;
+    text-align: right;
+    flex: 1;
+  }
+
+  .footer-note-body strong {
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  /* PAGE 2 */
+  .install-headline {
+    padding: 14px 0 10px;
+    border-bottom: 1px solid var(--ink-faded);
+    margin-bottom: 16px;
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 28px;
+    align-items: end;
+    flex-shrink: 0;
+  }
+
+  .install-headline h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-size: 28pt;
+    line-height: 0.98;
+    letter-spacing: -0.025em;
+    font-variation-settings: 'opsz' 144;
+  }
+
+  .install-headline h1 em {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--accent);
+  }
+
+  .install-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .install-tier {
+    margin-bottom: 16px;
+  }
+
+  .install-tier:last-of-type {
+    margin-bottom: 0;
+  }
+
+  .install-tier-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding-bottom: 5px;
+    border-bottom: 1.5px solid var(--ink);
+    margin-bottom: 4px;
+  }
+
+  .install-tier-name {
+    font-family: 'Fraunces', serif;
+    font-size: 12pt;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+
+  .install-tier-name em {
+    font-style: italic;
+    color: var(--accent);
+    font-weight: 400;
+  }
+
+  .install-tier-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 7pt;
+    text-transform: uppercase;
+    letter-spacing: 0.22em;
+    color: var(--ink-faded);
+  }
+
+  .install-item {
+    display: grid;
+    grid-template-columns: 22px 1fr 130px;
+    gap: 14px;
+    padding: 7px 0;
+    border-bottom: 1px dotted var(--ink-faded);
+    align-items: baseline;
+  }
+
+  .install-item:last-child {
+    border-bottom: none;
+  }
+
+  .install-item-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8pt;
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  .install-item-body {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+
+  .install-item-name {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 10pt;
+    line-height: 1.2;
+    letter-spacing: -0.005em;
+  }
+
+  .install-item-desc {
+    font-size: 8.25pt;
+    line-height: 1.35;
+    color: var(--ink-soft);
+  }
+
+  .install-item-desc strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .install-item-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 7pt;
+    color: var(--ink-faded);
+    line-height: 1.5;
+    text-align: right;
+  }
+
+  .install-item-meta a {
+    color: var(--accent);
+    text-decoration: none;
+    border-bottom: 0.5px solid var(--accent);
+  }
+
+  .install-item-meta-line {
+    margin-bottom: 2px;
+  }
+
+  .install-note {
+    margin-top: 14px;
+    padding: 10px 14px;
+    background: var(--paper-warm);
+    border-left: 2.5px solid var(--accent);
+  }
+
+  .install-note-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 7pt;
+    text-transform: uppercase;
+    letter-spacing: 0.22em;
+    color: var(--accent);
+    margin-bottom: 6px;
+    font-weight: 500;
+  }
+
+  .install-note-body {
+    font-family: 'Fraunces', serif;
+    font-size: 9pt;
+    line-height: 1.45;
+    color: var(--ink-soft);
+  }
+
+  .install-note-body strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .install-note-body em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .plan-tiers {
+    margin-top: 6px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    border: 1px solid var(--ink-faded);
+  }
+
+  .plan-tier {
+    padding: 10px 12px;
+    border-right: 1px solid var(--ink-faded);
+  }
+
+  .plan-tier:last-child {
+    border-right: none;
+  }
+
+  .plan-tier-name {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 10.5pt;
+    margin-bottom: 2px;
+    letter-spacing: -0.005em;
+  }
+
+  .plan-tier-price {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 7pt;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    margin-bottom: 6px;
+  }
+
+  .plan-tier-desc {
+    font-size: 8pt;
+    line-height: 1.4;
+    color: var(--ink-soft);
+  }
+
+  .plan-tier-desc strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .plan-tier.recommended {
+    background: var(--paper-warm);
+  }
+
+  /* PRINT */
+  @media print {
+    @page {
+      size: letter;
+      margin: 0;
+    }
+    html, body {
+      background: white;
+      font-size: 10pt;
+    }
+    .page {
+      width: 8.5in;
+      height: 11in;
+      margin: 0;
+      box-shadow: none;
+      padding: 0.55in 0.55in 0.45in;
+      page-break-after: always;
+    }
+    .page:last-child {
+      page-break-after: auto;
+    }
+  }
+
+  /* MOBILE */
+  @media (max-width: 900px) {
+    body { font-size: 11pt; }
+    .page {
+      width: 100%;
+      height: auto;
+      min-height: auto;
+      margin: 0 0 12px 0;
+      padding: 24px;
+      box-shadow: none;
+    }
+    .headline, .install-headline { grid-template-columns: 1fr; gap: 16px; }
+    .headline h1, .install-headline h1 { font-size: 28pt; }
+    .case { padding: 26px 18px 20px; }
+    .cases-grid { grid-template-columns: 1fr; gap: 24px; }
+    .footer-note { flex-direction: column; gap: 8px; align-items: flex-start; }
+    .footer-note-body { text-align: left; }
+    .install-item { grid-template-columns: 1fr; gap: 6px; padding: 12px 0; }
+    .install-item-meta { text-align: left; }
+    .install-tier-header { flex-direction: column; align-items: flex-start; gap: 4px; }
+    .plan-tiers { grid-template-columns: 1fr; }
+    .plan-tier { border-right: none; border-bottom: 1px solid var(--ink-faded); }
+    .plan-tier:last-child { border-bottom: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ PAGE 1 — CASE STUDIES ============ -->
+<div class="page">
+
+  <div class="masthead">
+    <div class="masthead-left">AI Working Session · Prep Sheet</div>
+    <div class="page-num">P. 01 / 02</div>
+  </div>
+
+  <div class="headline">
+    <div>
+      <div class="headline-eyebrow">What we'll do together</div>
+      <h1>One working session,<br>three <em>case studies</em><br>from prompt to delegation.</h1>
+    </div>
+    <p class="headline-deck">
+      You flagged <strong>data into presentations</strong> and <strong>complex initiatives into clear narratives</strong> as priorities. Case studies one and two hit those directly using Claude in your browser. Case study three steps up to <strong>Claude Cowork</strong> — Anthropic's desktop tool that operates on your actual files and folders, completing multi-step work on your behalf. All three fit comfortably in a single working session, and that's the point: you see the full progression in one sitting.
+    </p>
+  </div>
+
+  <section class="cases-section">
+
+    <div class="cases-grid">
+
+      <!-- CASE 01 -->
+      <div class="case">
+        <div class="case-tag">Case Study One</div>
+        <div class="case-meta">
+          <span>Category 01</span>
+          <span>Real INDEX data</span>
+        </div>
+        <h3 class="case-title">From INDEX report to board-ready insight</h3>
+        <p class="case-subtitle">Turn the document nobody has time to read into the three slides your board actually needs.</p>
+
+        <div class="case-section">
+          <div class="case-section-label">— You walk in with</div>
+          <p class="case-section-body">Your most recent INDEX benchmarking report (or comparable internal data) and a sense of the two or three questions your board has been circling.</p>
+        </div>
+
+        <div class="case-section">
+          <div class="case-section-label">— How it works</div>
+          <p class="case-section-body">Paste the relevant report sections into Claude. Surface the three findings most material to the question. Push back — ask Claude to argue against its own conclusions. Land on the one-sentence <em>"so what"</em> per finding.</p>
+        </div>
+
+        <div class="case-section">
+          <div class="case-section-label">— You walk out with</div>
+          <p class="case-section-body">A draft three-slide board narrative grounded in your real data, and a clearer view of where AI accelerates the analytical work.</p>
+        </div>
+      </div>
+
+      <!-- CASE 02 -->
+      <div class="case">
+        <div class="case-tag">Case Study Two</div>
+        <div class="case-meta">
+          <span>Category 02</span>
+          <span>Real initiative</span>
+        </div>
+        <h3 class="case-title">One initiative, four stakeholder narratives</h3>
+        <p class="case-subtitle">Take a complex school initiative and produce versions tuned to board, faculty, parents, and students — in parallel.</p>
+
+        <div class="case-section">
+          <div class="case-section-label">— You walk in with</div>
+          <p class="case-section-body">A school initiative you're currently communicating about. Bring the messy source material — memos, planning docs, meeting notes — not a polished version.</p>
+        </div>
+
+        <div class="case-section">
+          <div class="case-section-label">— How it works</div>
+          <p class="case-section-body">Generate four parallel narratives from the same source: board memo, faculty announcement, parent email, student-facing version. Read across them — where does Claude over-soften or miss your voice?</p>
+        </div>
+
+        <div class="case-section">
+          <div class="case-section-label">— You walk out with</div>
+          <p class="case-section-body">Four drafts ready for review, an honest map of where AI gets you 80% of the way, and a starter list for your house style guide.</p>
+        </div>
+      </div>
+
+      <!-- CASE 03 -->
+      <div class="case">
+        <div class="case-tag">Case Study Three</div>
+        <div class="case-meta">
+          <span>Claude Cowork</span>
+          <span>Local files</span>
+        </div>
+        <h3 class="case-title">Hand Cowork a folder, walk away, come back to drafts</h3>
+        <p class="case-subtitle">Step up from chat to delegation. Cowork operates on your actual files and returns finished work — not next steps.</p>
+
+        <div class="case-section">
+          <div class="case-section-label">— You walk in with</div>
+          <p class="case-section-body">A laptop with the Claude desktop app installed, and a folder of real source materials — board packets, communications archive, planning docs.</p>
+        </div>
+
+        <div class="case-section">
+          <div class="case-section-label">— How it works</div>
+          <p class="case-section-body">Point Cowork at the folder. Give it an outcome: <em>"Read everything here and produce a one-page synthesis of recurring themes."</em> Step away while it runs. Read what comes back.</p>
+        </div>
+
+        <div class="case-section">
+          <div class="case-section-label">— You walk out with</div>
+          <p class="case-section-body">A finished synthesis grounded in your actual materials — and a felt sense of what <em>"agentic AI"</em> means when it's not abstract.</p>
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
+  <div class="footer-note">
+    <div class="footer-note-label">— Before the session</div>
+    <div class="footer-note-body">Whoever's participating should have what's on page two set up in advance. <strong>Page two →</strong></div>
+  </div>
+
+</div>
+
+<!-- ============ PAGE 2 — TECH REQUIREMENTS ============ -->
+<div class="page">
+
+  <div class="masthead">
+    <div class="masthead-left">AI Working Session · Tech Requirements</div>
+    <div class="page-num">P. 02 / 02</div>
+  </div>
+
+  <div class="install-headline">
+    <div>
+      <div class="headline-eyebrow">What to install</div>
+      <h1>Before we sit down<br>to <em>actually do this.</em></h1>
+    </div>
+    <p class="headline-deck">
+      A practical checklist for participants. <strong>Set up in advance</strong> — installs eat working-session time fast, and we want our time spent on the work, not on the tooling.
+    </p>
+  </div>
+
+  <div class="install-content">
+
+    <div class="install-tier">
+      <div class="install-tier-header">
+        <div class="install-tier-name">Required for the <em>working session</em></div>
+        <div class="install-tier-tag">Set up in advance</div>
+      </div>
+
+      <div class="install-item">
+        <div class="install-item-num">01</div>
+        <div class="install-item-body">
+          <div class="install-item-name">A Claude account</div>
+          <div class="install-item-desc">Free signup at claude.ai. Everyone in the room should have one — it's the front door for everything else.</div>
+        </div>
+        <div class="install-item-meta">
+          <div class="install-item-meta-line">5 min · all browsers</div>
+          <div class="install-item-meta-line"><a href="https://claude.ai" target="_blank" rel="noopener">claude.ai</a></div>
+        </div>
+      </div>
+
+      <div class="install-item">
+        <div class="install-item-num">02</div>
+        <div class="install-item-body">
+          <div class="install-item-name">A paid Claude plan</div>
+          <div class="install-item-desc"><strong>Pro is the minimum.</strong> $20/month, includes Cowork access (the agentic feature in case study three) and removes the message caps that interrupt working sessions.</div>
+        </div>
+        <div class="install-item-meta">
+          <div class="install-item-meta-line">From $20/mo</div>
+          <div class="install-item-meta-line"><a href="https://claude.com/pricing" target="_blank" rel="noopener">claude.com/pricing</a></div>
+        </div>
+      </div>
+
+      <div class="install-item">
+        <div class="install-item-num">03</div>
+        <div class="install-item-body">
+          <div class="install-item-name">The Claude desktop app</div>
+          <div class="install-item-desc">macOS or Windows. <strong>Required for case study three</strong> — Cowork only runs in the desktop app, not in the browser. The volunteer for that demo absolutely needs this installed.</div>
+        </div>
+        <div class="install-item-meta">
+          <div class="install-item-meta-line">macOS · Windows</div>
+          <div class="install-item-meta-line"><a href="https://claude.com/download" target="_blank" rel="noopener">claude.com/download</a></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="install-tier">
+      <div class="install-tier-header">
+        <div class="install-tier-name">Worth knowing about, <em>not required</em></div>
+        <div class="install-tier-tag">Optional</div>
+      </div>
+
+      <div class="install-item">
+        <div class="install-item-num">04</div>
+        <div class="install-item-body">
+          <div class="install-item-name">The Claude mobile app</div>
+          <div class="install-item-desc">iOS and Android. Useful for dispatching Cowork tasks while away from your desktop.</div>
+        </div>
+        <div class="install-item-meta">
+          <div class="install-item-meta-line">iOS · Android</div>
+          <div class="install-item-meta-line"><a href="https://claude.com/download" target="_blank" rel="noopener">claude.com/download</a></div>
+        </div>
+      </div>
+
+      <div class="install-item">
+        <div class="install-item-num">05</div>
+        <div class="install-item-body">
+          <div class="install-item-name">Connectors you already use</div>
+          <div class="install-item-desc">Drive, Gmail, Calendar, Slack — connectable inside Claude once signed in. <strong>Don't do this before the session.</strong> We'll discuss which ones make sense for which categories together.</div>
+        </div>
+        <div class="install-item-meta">
+          <div class="install-item-meta-line">Inside Claude</div>
+          <div class="install-item-meta-line">Settings → Connectors</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="install-tier">
+      <div class="install-tier-header">
+        <div class="install-tier-name">Plan tiers, <em>at a glance</em></div>
+        <div class="install-tier-tag">For institutional rollout</div>
+      </div>
+
+      <div class="plan-tiers">
+        <div class="plan-tier">
+          <div class="plan-tier-name">Pro</div>
+          <div class="plan-tier-price">$20 / month</div>
+          <div class="plan-tier-desc">Individual administrator. <strong>Fine for the working session.</strong> Personal account; not appropriate for institutional data.</div>
+        </div>
+        <div class="plan-tier recommended">
+          <div class="plan-tier-name">Team</div>
+          <div class="plan-tier-price">$30 / user / month</div>
+          <div class="plan-tier-desc"><strong>Right answer for most schools.</strong> Centralized billing, admin controls, shared projects. Minimum 5 seats.</div>
+        </div>
+        <div class="plan-tier">
+          <div class="plan-tier-name">Enterprise</div>
+          <div class="plan-tier-price">Custom · Contact sales</div>
+          <div class="plan-tier-desc">SSO, audit logs, advanced data controls. Worth the conversation if you have IT capacity.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="install-note">
+      <div class="install-note-label">— A note on personal vs. institutional accounts</div>
+      <div class="install-note-body">
+        For the working session, individual Pro plans are fine. <strong>For any actual rollout that touches school data, you want Team or Enterprise.</strong> Not because the AI is different — the governance, billing, audit, and access controls are. <em>Plan one of our follow-up conversations around this:</em> which plan tier matches your data sensitivity, who administers it, and how to set up roles before any meaningful number of administrators are working with school information.
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+</body>
+</html>
